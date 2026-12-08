@@ -29,5 +29,6 @@ spec:
   values:
     grafana:
       adminPassword: altay
-		prometheus-node-exporter:
-      mountPropagation: None
+    prometheus-node-exporter:
+      hostRootFsMount:
+        mountPropagation: None

@@ -47,3 +47,6 @@ spec:
       # - secretName: grafana-general-tls
       #   hosts:
       #   - grafana.example.com
+prometheus-node-exporter:
+      hostRootFsMount:
+        enabled: false

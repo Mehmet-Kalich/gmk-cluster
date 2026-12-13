@@ -21,32 +21,18 @@ spec:
   driftDetection:
     mode: enabled
     ignore:
-      # Ignore "validated" annotation which is not inserted during install
       - paths: ["/metadata/annotations/prometheus-operator-validated"]
         target:
           kind: PrometheusRule
   values:
     grafana:
       adminPassword: altay
-      ## If true, Grafana Ingress will be created
-      ##
-      enabled: true 
-      ## IngressClassName for Grafana Ingress.
-      ## Should be provided if Ingress is enable.
-      ##
-      ingressClassName: traefik
-      ## Hostnames.
-      ## Must be provided if Ingress is enable.
-      ##
-      hosts:
-        - gfa.mkalich.cloud
-      ## TLS configuration for grafana Ingress
-      ## Secret must be manually created in the namespace
-      ##
-      tls: []
-      # - secretName: grafana-general-tls
-      #   hosts:
-      #   - grafana.example.com
+      ingress:
+        enabled: true
+        ingressClassName: traefik
+        hosts:
+          - gfa.mkalich.cloud
+        tls: []
     prometheus-node-exporter:
       hostRootFsMount:
         enabled: false

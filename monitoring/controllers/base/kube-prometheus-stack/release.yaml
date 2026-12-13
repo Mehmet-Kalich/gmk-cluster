@@ -35,13 +35,11 @@ spec:
       ## Should be provided if Ingress is enable.
       ##
       ingressClassName: traefik
-      ## Annotations for Grafana Ingress
-      ##
       ## Hostnames.
       ## Must be provided if Ingress is enable.
       ##
-      # hosts:
-          - gfa.mkalich.cloud
+      hosts:
+        - gfa.mkalich.cloud
       ## TLS configuration for grafana Ingress
       ## Secret must be manually created in the namespace
       ##
@@ -49,4 +47,3 @@ spec:
       # - secretName: grafana-general-tls
       #   hosts:
       #   - grafana.example.com
-

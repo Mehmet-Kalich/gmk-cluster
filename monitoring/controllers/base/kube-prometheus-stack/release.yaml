@@ -24,15 +24,18 @@ spec:
       - paths: ["/metadata/annotations/prometheus-operator-validated"]
         target:
           kind: PrometheusRule
-  values:
-    grafana:
-      adminPassword: altay
-      ingress:
-        enabled: true
-        ingressClassName: traefik
-        hosts:
-          - gfa.mkalich.cloud
-        tls: []
+values:
+  grafana:
+    adminPassword: altay
+    ingress:
+      enabled: true
+      ingressClassName: traefik
+      hosts:
+        - gfa.mkalich.cloud
+      tls:
+        - secretName: grafana-tls-secret
+          hosts:
+            - gfa.mkalich.cloud
     prometheus-node-exporter:
       hostRootFsMount:
         enabled: false

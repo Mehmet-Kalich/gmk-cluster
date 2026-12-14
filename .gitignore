@@ -1,1 +1,5 @@
 age.agekey
+
+# Ignore anything with tls.crt in its name
+*tls.crt*
+**/*tls.crt*/

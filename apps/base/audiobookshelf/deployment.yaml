@@ -1,4 +1,3 @@
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -8,18 +7,23 @@ spec:
   selector:
     matchLabels:
       app: audiobookshelf
+
   template:
     metadata:
       labels:
         app: audiobookshelf
+
     spec:
       containers:
         - name: audiobookshelf
-          image: ghcr.io/advplyr/audiobookshelf:v3
-          ports:
-            - containerPort: 3005
-            - protocol: TCP
+          image: ghcr.io/advplyr/audiobookshelf:3
+
           envFrom:
             - configMapRef:
                 name: audiobookshelf-configmap
+
+          ports:
+            - containerPort: 3005
+              protocol: TCP
+
       restartPolicy: Always
